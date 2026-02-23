@@ -1,0 +1,21 @@
+{
+  auto_https off
+}
+
+:8080 {
+  root * /srv
+  encode gzip zstd
+  file_server
+
+  header {
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "no-referrer"
+    Content-Security-Policy "default-src 'self'; style-src 'self'; font-src 'self';"
+  }
+
+  log {
+    output stdout
+    format console
+  }
+}

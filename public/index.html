@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="section">
+      <h1>Personal Infrastructure</h1>
+      <p>
+        Static-first architecture.
+        Zero JavaScript.
+        Built and deployed via containers.
+      </p>
+      <small class="code">Cloudflare → Tunnel → Caddy → Static Files</small>
+    </section>
+
+    <!-- Network Layer -->
+    <section class="section">
+      <h2>Network Edge</h2>
+      <div class="card">
+        <p>
+          Public traffic terminates at Cloudflare.
+          TLS and DNS are managed externally.
+        </p>
+        <p class="code">
+          Internet → Cloudflare → Tunnel
+        </p>
+      </div>
+    </section>
+
+    <!-- Reverse Proxy Layer -->
+    <section class="section">
+      <h2>Reverse Proxy</h2>
+      <div class="card">
+        <p>
+          Internal HTTP server using Caddy.
+          No public TLS exposure.
+          Static asset compression enabled.
+        </p>
+        <p class="code">
+          Tunnel → Caddy (:8080)
+        </p>
+      </div>
+    </section>
+
+    <!-- Application Layer -->
+    <section class="section">
+      <h2>Application Layer</h2>
+      <div class="grid grid-2">
+
+        <div class="card">
+          <h3>Static Site</h3>
+          <p>
+            Pure HTML and CSS.
+            No runtime backend.
+            Built artifacts only.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Optional Extensions</h3>
+          <p>
+            WebAssembly modules compiled from C.
+            Build-time generated metadata.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="section">
+      <small>
+        Designed as a minimal, inspectable system.
+      </small>
+    </section>
+
+  </main>
+</body>
+</html>

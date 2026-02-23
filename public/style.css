@@ -1,0 +1,112 @@
+/* ============================
+   System Graphite Color Schema
+   ============================ */
+
+:root {
+  /* Base */
+  --bg-primary: #0f1115;
+  --bg-surface: #171a21;
+  --bg-elevated: #1f2430;
+
+  /* Text */
+  --text-primary: #e6e9ef;
+  --text-secondary: #a6adbb;
+  --text-muted: #6b7280;
+
+  /* Accent */
+  --accent: #00d4aa;
+  --accent-soft: #0ea58a;
+
+  /* Status */
+  --warning: #ffb020;
+  --danger: #ff5370;
+
+  /* Borders */
+  --border-subtle: #2a2f3a;
+  --border-strong: #3a4150;
+
+  /* Typography */
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --max-width: 1100px;
+  --radius: 6px;
+}
+
+/* Reset-ish */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Layout primitives */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.section {
+  margin: 4rem 0;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+/* Subtle visual hierarchy */
+
+h1, h2, h3 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+}
+
+small {
+  color: var(--text-muted);
+}
