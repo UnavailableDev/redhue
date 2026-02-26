@@ -7,68 +7,26 @@
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-inner">
-
-    <h1>Your Name</h1>
-    <small>Static Node · Self-Hosted · Zero JavaScript</small>
+<div class="stack-large">
+  <div><!-- child -->
+    <p>child</p>
   </div>
+  <div><p>chicld</p><!-- child --></div>
+  <div><p>ets</p><!-- etc --></div>
+  <div class="stack-small">
+  <div><!-- child -->
+    <p>child</p>
+  </div>
+  <div><p>chicld</p><!-- child --></div>
+  <div><p>ets</p><!-- etc --></div>
+</div>
+</div>
 
-  <nav class="main-nav">
-    <a href="/">Home</a> |
-    <a href="/projects/">Projects</a> |
-    <a href="/notes/">Notes</a> |
-    <a href="/about/">About</a>
-  </nav>
-</section>
-
-<!-- <header>
-  <h1>Your Name</h1>
-  <small>Static Node · Self-Hosted · Zero JavaScript</small>
-  <nav>
-    <a href="/">Home</a> |
-    <a href="/projects/">Projects</a> |
-    <a href="/notes/">Notes</a> |
-    <a href="/about/">About</a>
-  </nav>
-</header> -->
-
-<section class="section">
-  <h2>System Architecture</h2>
-  <p>This website is a static site served directly by Caddy inside a container.</p>
-
-  <pre><code>
-[ Browser ]
-     ↓
-[ Cloudflare Tunnel ]
-     ↓
-[ Caddy ]
-     ↓
-[ Static Files ]
-  </code></pre>
-</section>
-
-<section class="section">
-  <h2>Philosophy</h2>
-  <p>
-    No JavaScript. No build step required. 
-    Plain HTML + CSS.
-  </p>
-  <p>
-    Inspired by early web design principles and the visual clarity of 
-    the original NCSA Mosaic browser interface.
-  </p>
-</section>
-
-<section class="section">
-  <h2>Example Code Block</h2>
-  <pre><code>
-docker run -d \
-  -v ./site:/srv/site \
-  -p 8080:80 \
-  caddy:latest
-  </code></pre>
-</section>
+<div class="center">
+  <div class="stack-large">
+    <h2>header</h2> <p>bla lba lbllaa</p>
+  </div>
+</div>
 
 <footer>
   © 2026 Your Name · Hosted on self-owned hardware
